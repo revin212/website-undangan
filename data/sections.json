@@ -1,0 +1,30 @@
+{
+  "order": [
+    "hero",
+    "countdown",
+    "opening",
+    "schedule",
+    "location",
+    "dressCode",
+    "ourStory",
+    "gallery",
+    "rsvp",
+    "guestbook",
+    "digitalEnvelope",
+    "faq"
+  ],
+  "enabled": {
+    "hero": true,
+    "countdown": true,
+    "opening": true,
+    "schedule": true,
+    "location": true,
+    "dressCode": true,
+    "ourStory": true,
+    "gallery": true,
+    "rsvp": true,
+    "guestbook": true,
+    "digitalEnvelope": true,
+    "faq": true
+  }
+}

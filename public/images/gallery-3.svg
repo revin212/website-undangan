@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <path d="M120 540c170-140 260-120 420 0s260 160 540 0v160H120z" fill="#0f172a" opacity="0.08"/>
+  <text x="50%" y="92%" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#0f172a" opacity="0.55">
+    Galeri 3 (placeholder)
+  </text>
+</svg>

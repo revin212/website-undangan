@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "title": "Undangan Pernikahan",
+    "slug": "contoh-undangan",
+    "timezone": "Asia/Jakarta"
+  },
+  "navigation": {
+    "maxItems": 6,
+    "labels": {
+      "opening": "Sambutan",
+      "ourStory": "Cerita",
+      "digitalEnvelope": "Amplop"
+    }
+  },
+  "theme": {
+    "preset": "modernSage"
+  },
+  "couple": {
+    "groom": {
+      "fullName": "Mempelai Pria",
+      "nickname": "Pria",
+      "parents": "Putra dari Bapak ... & Ibu ..."
+    },
+    "bride": {
+      "fullName": "Mempelai Wanita",
+      "nickname": "Wanita",
+      "parents": "Putri dari Bapak ... & Ibu ..."
+    },
+    "cover": {
+      "headline": "The Wedding Of",
+      "names": "Pria & Wanita",
+      "dateText": "Sabtu, 15 November 2025",
+      "backgroundImage": "/images/cover-bg.svg",
+      "portraitImage": "/images/couple-portrait.svg",
+      "ctaText": "Buka Undangan",
+      "ctaHref": "#content"
+    }
+  },
+  "event": {
+    "weddingDateTime": "2025-11-15T08:00:00+07:00"
+  },
+  "openingMessage": {
+    "title": "Maha Suci Allah",
+    "quote": "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”",
+    "quoteSource": "(QS. Ar-Rum: 21)",
+    "message": "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami."
+  },
+  "schedules": [
+    {
+      "id": "akad",
+      "title": "Akad Nikah",
+      "dateText": "Sabtu, 15 November 2025",
+      "timeText": "08:00 WIB - Selesai",
+      "venueName": "Masjid Raya Kota",
+      "venueCity": "Jakarta",
+      "accent": "primary"
+    },
+    {
+      "id": "resepsi",
+      "title": "Resepsi",
+      "dateText": "Sabtu, 15 November 2025",
+      "timeText": "11:00 WIB - 14:00 WIB",
+      "venueName": "Grand Ballroom Hotel",
+      "venueCity": "Jakarta",
+      "accent": "accent"
+    }
+  ],
+  "location": {
+    "title": "Lokasi",
+    "address": "Grand Ballroom Hotel, Jl. Contoh No. 123, Jakarta",
+    "googleMapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sJakarta!5e0!3m2!1sid!2sid!4v0000000000000",
+    "mapsLinkUrl": "https://maps.google.com"
+  },
+  "dressCode": {
+    "title": "Dress Code",
+    "description": "Kami menyarankan dress code rapi & sopan dengan warna-warna netral atau sesuai palet tema.",
+    "palette": [
+      { "label": "Sage", "hex": "#4C7A67" },
+      { "label": "Navy", "hex": "#1D3557" },
+      { "label": "Cream", "hex": "#F3F1E9" }
+    ]
+  },
+  "ourStory": [
+    {
+      "year": "2018",
+      "title": "Pertemuan Pertama",
+      "description": "Berawal dari pertemuan singkat yang berujung jadi cerita panjang."
+    },
+    {
+      "year": "2021",
+      "title": "Menjalin Hubungan",
+      "description": "Kami belajar tumbuh bersama, saling menguatkan dalam banyak hal."
+    },
+    {
+      "year": "2024",
+      "title": "Lamaran",
+      "description": "Sebuah janji untuk bersama selamanya."
+    }
+  ],
+  "gallery": [
+    { "src": "/images/gallery-1.svg", "alt": "Foto 1" },
+    { "src": "/images/gallery-2.svg", "alt": "Foto 2" },
+    { "src": "/images/gallery-3.svg", "alt": "Foto 3" },
+    { "src": "/images/gallery-4.svg", "alt": "Foto 4" },
+    { "src": "/images/gallery-5.svg", "alt": "Foto 5" }
+  ],
+  "rsvp": {
+    "title": "RSVP",
+    "description": "Mohon konfirmasi kehadiran Anda.",
+    "fields": {
+      "phone": true,
+      "guestCount": true,
+      "message": true
+    }
+  },
+  "guestbook": {
+    "title": "Ucapan & Doa",
+    "description": "Tuliskan ucapan dan doa terbaik Anda untuk kami.",
+    "fields": {
+      "phone": false
+    }
+  },
+  "digitalEnvelope": {
+    "title": "Amplop Digital",
+    "description": "Doa restu Anda sudah menjadi hadiah terindah. Namun jika berkenan, Anda dapat mengirimkan hadiah melalui metode berikut.",
+    "methods": [
+      {
+        "type": "bank",
+        "bankName": "BCA",
+        "accountName": "Mempelai Wanita",
+        "accountNumber": "1234567890"
+      },
+      {
+        "type": "ewallet",
+        "provider": "DANA",
+        "accountName": "Mempelai Pria",
+        "account": "0812xxxxxxx"
+      },
+      {
+        "type": "qris",
+        "label": "QRIS",
+        "image": "/images/qris.svg"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "Apakah ada dress code?",
+      "answer": "Ada. Silakan gunakan pakaian rapi & sopan."
+    },
+    {
+      "question": "Bolehkah membawa anak?",
+      "answer": "Boleh, namun mohon tetap menjaga kenyamanan bersama."
+    }
+  ],
+  "email": {
+    "to": "customer@example.com",
+    "subjectPrefix": "[Undangan]"
+  }
+}

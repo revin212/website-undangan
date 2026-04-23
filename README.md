@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Template Undangan Pernikahan (Next.js + shadcn/ui)
+
+Template undangan pernikahan Indonesia berbasis **Next.js App Router + Tailwind + shadcn/ui**.
+
+- **Konten dari JSON**: `data/invitation.json`
+- **Urutan & toggle section**: `data/sections.json`
+- **Theme preset (CSS variables)**: pilih via `theme.preset` di `data/invitation.json`
+- **RSVP & Ucapan/Doa email-only**: POST ke `/api/rsvp` dan `/api/guestbook` → kirim email via SMTP (Nodemailer)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies dan jalankan dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Konfigurasi konten
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edit `data/invitation.json` untuk mengganti semua konten (nama mempelai, jadwal, lokasi, gallery, dll).
+- Edit `data/sections.json` untuk:
+  - **mengubah urutan** section (`order[]`)
+  - **menonaktifkan** section (`enabled.{sectionId} = false`)
 
-## Learn More
+## Theme presets
 
-To learn more about Next.js, take a look at the following resources:
+Set `theme.preset` di `data/invitation.json` ke salah satu:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `modernSage`
+- `midnightLilac`
+- `coastalBlue`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Email (SMTP)
 
-## Deploy on Vercel
+Copy contoh env lalu isi credential SMTP:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+copy .env.local.example .env.local
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Wajib ada:
+
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_SECURE` (`true|false`)
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SMTP_FROM`
+
+Email tujuan customer diambil dari `data/invitation.json` → `email.to`.
+
+## Build
+
+```bash
+npm run build
+npm start
+```
+
