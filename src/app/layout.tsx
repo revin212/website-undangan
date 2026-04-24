@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Noto_Serif } from "next/font/google";
 import "./globals.css";
-import { loadInvitationConfig } from "@/lib/config";
-import { cn } from "@/lib/utils";
+import { ThemePaletteProvider } from "@/components/providers/theme-palette-provider";
+import { ThemePaletteSwitcherMobileFab } from "@/components/theme-palette-switcher";
 import { Toaster } from "@/components/ui/sonner";
+import { loadInvitationConfig } from "@/lib/config";
+import { presetIdToClassName } from "@/lib/theme-presets";
+import { cn } from "@/lib/utils";
 
 const geistMono = Geist_Mono({
   variable: "--font-mono",
@@ -25,29 +28,20 @@ export const metadata: Metadata = {
   description: "Template undangan pernikahan modern.",
 };
 
-function themeClassFromPreset(preset: string) {
-  switch (preset) {
-    case "midnightLilac":
-      return "theme-midnightLilac";
-    case "coastalBlue":
-      return "theme-coastalBlue";
-    case "modernSage":
-    default:
-      return "theme-modernSage";
-  }
-}
-
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const invitation = await loadInvitationConfig();
-  const themeClass = themeClassFromPreset(invitation.theme.preset);
+  const themeClass = presetIdToClassName(invitation.theme.preset);
+  const paletteSwitcherEnabled =
+    invitation.theme.paletteSwitcher?.enabled !== false;
 
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={cn(
         bodySans.variable,
         headingSerif.variable,
@@ -56,8 +50,15 @@ export default async function RootLayout({
         themeClass,
       )}
     >
-      <body className="min-h-full flex flex-col">
-        {children}
+      <body className="flex min-h-full flex-col">
+        <ThemePaletteProvider
+          defaultPreset={invitation.theme.preset}
+          switcherEnabled={paletteSwitcherEnabled}
+          slug={invitation.meta.slug}
+        >
+          {children}
+          <ThemePaletteSwitcherMobileFab />
+        </ThemePaletteProvider>
         <Toaster richColors />
       </body>
     </html>

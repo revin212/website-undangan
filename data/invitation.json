@@ -13,7 +13,10 @@
     }
   },
   "theme": {
-    "preset": "modernSage"
+    "preset": "modernSage",
+    "paletteSwitcher": {
+      "enabled": true
+    }
   },
   "couple": {
     "groom": {

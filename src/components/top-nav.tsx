@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { InvitationConfig, SectionsConfig, SectionId } from "@/lib/schemas";
+import { ThemePaletteSwitcherDesktop } from "@/components/theme-palette-switcher";
 import { Button } from "@/components/ui/button";
 
 const sectionLabel: Record<SectionId, string> = {
@@ -101,7 +102,7 @@ export function TopNav({
           {invitation.couple.cover.names}
         </a>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 lg:gap-4">
           <div
             ref={pillRef}
             className="relative rounded-full border bg-background/60 p-1 backdrop-blur"
@@ -129,6 +130,8 @@ export function TopNav({
               </a>
             ))}
           </div>
+
+          <ThemePaletteSwitcherDesktop />
 
           <Button asChild className="rounded-full px-6">
             <a href="#rsvp">RSVP</a>

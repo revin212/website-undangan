@@ -1,10 +1,9 @@
 import { z } from "zod";
 
-export const themePresetSchema = z.enum([
-  "modernSage",
-  "midnightLilac",
-  "coastalBlue",
-]);
+import { themePresetSchema } from "@/lib/theme-presets";
+
+export { themePresetSchema };
+export type { ThemePresetId } from "@/lib/theme-presets";
 
 const coverSchema = z.object({
   headline: z.string().min(1),
@@ -160,6 +159,12 @@ export const invitationSchema = z.object({
   navigation: navigationSchema.optional(),
   theme: z.object({
     preset: themePresetSchema.default("modernSage"),
+    /** Set `enabled: false` to lock one palette for a client build and hide the navbar picker. */
+    paletteSwitcher: z
+      .object({
+        enabled: z.boolean().default(true),
+      })
+      .optional(),
   }),
   couple: z.object({
     groom: personSchema,

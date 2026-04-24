@@ -1,0 +1,94 @@
+"use client";
+
+import * as React from "react";
+
+import {
+  isThemePresetId,
+  presetIdToClassName,
+  storageKeyForPalette,
+  THEME_CLASS_NAMES,
+  type ThemePresetId,
+} from "@/lib/theme-presets";
+
+type ThemePaletteContextValue = {
+  preset: ThemePresetId;
+  setPreset: (id: ThemePresetId) => void;
+  switcherEnabled: boolean;
+};
+
+const ThemePaletteContext = React.createContext<ThemePaletteContextValue | null>(
+  null,
+);
+
+export function useThemePalette() {
+  const ctx = React.useContext(ThemePaletteContext);
+  if (!ctx) {
+    throw new Error("useThemePalette must be used within ThemePaletteProvider");
+  }
+  return ctx;
+}
+
+function applyHtmlTheme(preset: ThemePresetId) {
+  const root = document.documentElement;
+  for (const c of THEME_CLASS_NAMES) {
+    root.classList.remove(c);
+  }
+  root.classList.add(presetIdToClassName(preset));
+}
+
+export function ThemePaletteProvider({
+  children,
+  defaultPreset,
+  switcherEnabled,
+  slug,
+}: {
+  children: React.ReactNode;
+  defaultPreset: ThemePresetId;
+  switcherEnabled: boolean;
+  slug: string;
+}) {
+  const [preset, setPresetState] = React.useState<ThemePresetId>(defaultPreset);
+
+  React.useLayoutEffect(() => {
+    if (!switcherEnabled) {
+      setPresetState(defaultPreset);
+      applyHtmlTheme(defaultPreset);
+      return;
+    }
+    const key = storageKeyForPalette(slug);
+    let next: ThemePresetId = defaultPreset;
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw && isThemePresetId(raw)) next = raw;
+    } catch {
+      /* ignore */
+    }
+    setPresetState(next);
+    applyHtmlTheme(next);
+  }, [defaultPreset, switcherEnabled, slug]);
+
+  const setPreset = React.useCallback(
+    (id: ThemePresetId) => {
+      if (!switcherEnabled) return;
+      setPresetState(id);
+      applyHtmlTheme(id);
+      try {
+        localStorage.setItem(storageKeyForPalette(slug), id);
+      } catch {
+        /* ignore */
+      }
+    },
+    [switcherEnabled, slug],
+  );
+
+  const value = React.useMemo(
+    () => ({ preset, setPreset, switcherEnabled }),
+    [preset, setPreset, switcherEnabled],
+  );
+
+  return (
+    <ThemePaletteContext.Provider value={value}>
+      {children}
+    </ThemePaletteContext.Provider>
+  );
+}
