@@ -17,7 +17,7 @@ export function SectionShell({
       className={cn(
         "scroll-mt-24 px-6 py-16 md:scroll-mt-24 md:py-20",
         tone === "muted"
-          ? "bg-background/40 backdrop-blur-[2px]"
+          ? "bg-background/50 supports-[backdrop-filter]:bg-background/40"
           : "bg-transparent",
         className,
       )}

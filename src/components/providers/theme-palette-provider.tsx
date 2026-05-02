@@ -51,6 +51,7 @@ export function ThemePaletteProvider({
 
   React.useLayoutEffect(() => {
     if (!switcherEnabled) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync preset when palette switcher is off
       setPresetState(defaultPreset);
       applyHtmlTheme(defaultPreset);
       return;

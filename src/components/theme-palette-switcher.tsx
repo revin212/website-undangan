@@ -87,7 +87,7 @@ export function ThemePaletteSwitcherDesktop({
               type="button"
               variant="outline"
               size="sm"
-              className="rounded-full border-border/80 bg-background/70 px-3 backdrop-blur"
+              className="rounded-full border-border/80 bg-background/85 supports-[backdrop-filter]:bg-background/70 px-3"
               aria-label="Pilih palet warna"
             >
               <PaletteIcon className="size-4" />
@@ -123,7 +123,7 @@ export function ThemePaletteSwitcherMobileFab() {
                   type="button"
                   variant="outline"
                   size="icon"
-                  className="rounded-full border-border/80 bg-background/80 shadow-sm backdrop-blur"
+                  className="rounded-full border-border/80 bg-background/90 shadow-sm supports-[backdrop-filter]:bg-background/80"
                   aria-label="Pilih palet warna"
                 >
                   <PaletteIcon className="size-4" />

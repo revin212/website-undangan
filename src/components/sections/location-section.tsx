@@ -1,4 +1,5 @@
 import type { InvitationConfig } from "@/lib/schemas";
+import { LocationMapEmbed } from "@/components/sections/location-map-embed";
 import { SectionShell } from "@/components/sections/section-shell";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,16 +29,8 @@ export function LocationSection({
           </div>
         </div>
 
-        <Card className="overflow-hidden bg-card/70 p-0 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] backdrop-blur">
-          <div className="aspect-[4/3] w-full">
-            <iframe
-              title="Google Maps"
-              src={loc.googleMapsEmbedUrl}
-              className="h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+        <Card className="overflow-hidden bg-card/85 p-0 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] supports-[backdrop-filter]:bg-card/70">
+          <LocationMapEmbed src={loc.googleMapsEmbedUrl} title="Google Maps" />
         </Card>
       </div>
     </SectionShell>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
 
 import type { InvitationConfig, SectionsConfig, SectionId } from "@/lib/schemas";
+import { useActiveSection } from "@/lib/hooks/use-active-section";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -47,32 +48,7 @@ export function MobileNav({
       .map((id) => ({ id, label: labels[id] ?? sectionLabel[id] }));
   }, [enabled, invitation.navigation?.labels, maxItems]);
 
-  const [active, setActive] = useState<SectionId | null>(null);
-
-  useEffect(() => {
-    const ids = enabled.filter((id) => id !== "hero");
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) =>
-              (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-          );
-        const top = visible[0]?.target?.id as SectionId | undefined;
-        if (top) setActive(top);
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: [0.05, 0.12, 0.2] },
-    );
-
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [enabled]);
+  const active = useActiveSection(enabled, "mobile");
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -96,7 +72,7 @@ export function MobileNav({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-2 border-b border-border/60 bg-background/85 px-3 pr-14 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 md:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-2 border-b border-border/60 bg-background/95 px-3 pr-14 supports-[backdrop-filter]:bg-background/85 md:hidden">
         <Button
           type="button"
           variant="ghost"
@@ -125,7 +101,7 @@ export function MobileNav({
 
       <div
         className={cn(
-          "fixed inset-0 z-[55] bg-black/45 backdrop-blur-[2px] transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-[55] bg-black/50 transition-opacity duration-300 md:hidden",
           sidebarOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0",

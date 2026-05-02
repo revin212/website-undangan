@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import type { InvitationConfig, SectionsConfig, SectionId } from "@/lib/schemas";
+import { useActiveSection } from "@/lib/hooks/use-active-section";
 import { ThemePaletteSwitcherDesktop } from "@/components/theme-palette-switcher";
 import { Button } from "@/components/ui/button";
 
@@ -43,34 +44,19 @@ export function TopNav({
       .map((id) => ({ id, label: labels[id] ?? sectionLabel[id] }));
   }, [enabled, invitation.navigation?.labels, maxItems]);
 
-  const [active, setActive] = useState<SectionId | null>(null);
+  const active = useActiveSection(enabled, "desktop");
   const pillRef = useRef<HTMLDivElement | null>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
-  useEffect(() => {
-    const ids = enabled.filter((id) => id !== "hero");
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) =>
-              (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-          );
-        const top = visible[0]?.target?.id as SectionId | undefined;
-        if (top) setActive(top);
-      },
-      { rootMargin: "-30% 0px -60% 0px", threshold: [0.05, 0.1, 0.2] },
-    );
-
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [enabled]);
+  const reduceMotion = useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
 
   useEffect(() => {
     const root = pillRef.current;
@@ -105,12 +91,16 @@ export function TopNav({
         <div className="flex items-center gap-3 lg:gap-4">
           <div
             ref={pillRef}
-            className="relative rounded-full border bg-background/60 p-1 backdrop-blur"
+            className="relative rounded-full border bg-background/85 p-1 supports-[backdrop-filter]:bg-background/60"
           >
             {indicator && (
               <div
                 aria-hidden
-                className="absolute bottom-1 top-1 rounded-full bg-foreground/6 shadow-sm transition-[left,width] duration-300 ease-out"
+                className={
+                  reduceMotion
+                    ? "absolute bottom-1 top-1 rounded-full bg-foreground/6 shadow-sm"
+                    : "absolute bottom-1 top-1 rounded-full bg-foreground/6 shadow-sm transition-[left,width] duration-300 ease-out"
+                }
                 style={{ left: indicator.left, width: indicator.width }}
               />
             )}

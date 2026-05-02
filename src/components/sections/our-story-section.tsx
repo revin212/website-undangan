@@ -49,14 +49,14 @@ function StoryItem({
           isRight ? "md:col-start-2 md:justify-start" : "md:justify-end",
         ].join(" ")}
       >
-        <div className="relative z-10 grid h-10 w-10 place-items-center rounded-full border bg-background/70 shadow-sm backdrop-blur md:absolute md:left-1/2 md:-ml-5">
+        <div className="relative z-10 grid h-10 w-10 place-items-center rounded-full border bg-background/85 shadow-sm supports-[backdrop-filter]:bg-background/70 md:absolute md:left-1/2 md:-ml-5">
           <div className="absolute inset-0 rounded-full bg-primary/20 blur-[10px]" />
           <div className="relative h-2.5 w-2.5 rounded-full bg-primary" />
         </div>
 
         <Card
           className={[
-            "w-full bg-card/70 px-5 py-5 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] backdrop-blur md:w-[420px]",
+            "w-full bg-card/85 px-5 py-5 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] supports-[backdrop-filter]:bg-card/70 md:w-[420px]",
             isRight ? "" : "md:ml-auto",
           ].join(" ")}
         >

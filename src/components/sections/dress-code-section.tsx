@@ -22,7 +22,7 @@ export function DressCodeSection({
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {(dc.palette ?? []).map((c) => (
-            <Card key={c.label} className="bg-card/70 px-5 py-5 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] backdrop-blur">
+            <Card key={c.label} className="bg-card/85 px-5 py-5 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] supports-[backdrop-filter]:bg-card/70">
               <div className="flex items-center gap-4">
                 <div
                   className="h-12 w-12 rounded-xl border"

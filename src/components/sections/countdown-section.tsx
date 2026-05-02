@@ -30,12 +30,6 @@ export function CountdownSection({
     () => new Date(invitation.event.weddingDateTime),
     [invitation.event.weddingDateTime],
   );
-  const [remaining, setRemaining] = useState(() => getRemaining(target));
-
-  useEffect(() => {
-    const t = setInterval(() => setRemaining(getRemaining(target)), 1000);
-    return () => clearInterval(t);
-  }, [target]);
 
   return (
     <SectionShell id="countdown" tone="muted">
@@ -44,14 +38,71 @@ export function CountdownSection({
           Menuju Hari Bahagia
         </h2>
 
-        <div className="grid w-full max-w-sm grid-cols-2 gap-3 md:max-w-none md:grid-cols-4 md:gap-5">
-          <CountdownStat label="Hari" value={String(remaining.days)} />
-          <CountdownStat label="Jam" value={pad2(remaining.hours)} />
-          <CountdownStat label="Menit" value={pad2(remaining.minutes)} />
-          <CountdownStat label="Detik" value={pad2(remaining.seconds)} />
-        </div>
+        <CountdownTicker target={target} />
       </div>
     </SectionShell>
+  );
+}
+
+function CountdownTicker({ target }: { target: Date }) {
+  const [remaining, setRemaining] = useState(() => getRemaining(target));
+
+  useEffect(() => {
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+
+    const clearTimer = () => {
+      if (intervalId !== undefined) {
+        clearInterval(intervalId);
+        intervalId = undefined;
+      }
+    };
+
+    const tick = () => {
+      const next = getRemaining(target);
+      setRemaining(next);
+      if (next.ms === 0) clearTimer();
+    };
+
+    const startTimer = () => {
+      clearTimer();
+      tick();
+      intervalId = setInterval(() => {
+        if (document.visibilityState !== "visible") return;
+        const next = getRemaining(target);
+        setRemaining(next);
+        if (next.ms === 0) clearTimer();
+      }, 1000);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        clearTimer();
+      } else {
+        tick();
+        const r = getRemaining(target);
+        if (r.ms > 0) startTimer();
+      }
+    };
+
+    tick();
+    if (getRemaining(target).ms > 0 && document.visibilityState === "visible") {
+      startTimer();
+    }
+
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearTimer();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [target]);
+
+  return (
+    <div className="grid w-full max-w-sm grid-cols-2 gap-3 md:max-w-none md:grid-cols-4 md:gap-5">
+      <CountdownStat label="Hari" value={String(remaining.days)} />
+      <CountdownStat label="Jam" value={pad2(remaining.hours)} />
+      <CountdownStat label="Menit" value={pad2(remaining.minutes)} />
+      <CountdownStat label="Detik" value={pad2(remaining.seconds)} />
+    </div>
   );
 }
 
@@ -67,4 +118,3 @@ function CountdownStat({ label, value }: { label: string; value: string }) {
     </Card>
   );
 }
-

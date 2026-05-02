@@ -59,7 +59,7 @@ function ScheduleCard({
         : "bg-accent";
 
   return (
-    <Card className="relative overflow-hidden bg-card/70 px-6 py-8 text-center shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] backdrop-blur">
+    <Card className="relative overflow-hidden bg-card/85 px-6 py-8 text-center shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] supports-[backdrop-filter]:bg-card/70">
       <div className={cn("absolute inset-x-0 top-0 h-1", topBarClass)} />
       <h3 className="font-[family-name:var(--font-heading)] text-xl md:text-2xl">
         {title}

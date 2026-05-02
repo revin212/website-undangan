@@ -21,7 +21,7 @@ export function FaqSection({ invitation }: { invitation: InvitationConfig }) {
           </p>
         </div>
 
-        <Card className="mx-auto mt-10 max-w-3xl bg-card/70 px-5 py-4 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] backdrop-blur md:px-8 md:py-6">
+        <Card className="mx-auto mt-10 max-w-3xl bg-card/85 px-5 py-4 shadow-[0_18px_60px_-36px_rgba(0,0,0,0.35)] supports-[backdrop-filter]:bg-card/70 md:px-8 md:py-6">
           <Accordion type="multiple" className="w-full">
             {invitation.faq.map((item, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="border-b border-border/60 last:border-b-0">

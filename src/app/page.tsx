@@ -3,6 +3,8 @@ import { SectionRenderer } from "@/components/section-renderer";
 import { TopNav } from "@/components/top-nav";
 import { MobileNav } from "@/components/mobile-nav";
 
+export const revalidate = 3600;
+
 export default async function Home() {
   const [invitation, sections] = await Promise.all([
     loadInvitationConfig(),
