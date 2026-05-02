@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import type { InvitationConfig } from "@/lib/schemas";
-import { Button } from "@/components/ui/button";
 import { SectionShell } from "@/components/sections/section-shell";
 
 export function HeroSection({ invitation }: { invitation: InvitationConfig }) {
@@ -46,16 +45,6 @@ export function HeroSection({ invitation }: { invitation: InvitationConfig }) {
                   className="object-cover"
                 />
               </div>
-            </div>
-
-            <div className="mt-6">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full px-10 font-sans text-xs font-semibold tracking-[0.2em] shadow-sm"
-              >
-                <a href={cover.ctaHref ?? "#content"}>{cover.ctaText}</a>
-              </Button>
             </div>
           </div>
         </div>
