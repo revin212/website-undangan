@@ -28,6 +28,10 @@ const headingSerif = Noto_Serif({
 export const metadata: Metadata = {
   title: "Undangan Pernikahan",
   description: "Template undangan pernikahan modern.",
+  icons: {
+    icon: [{ url: "/images/icon-wedding.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/images/icon-wedding.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default async function RootLayout({
