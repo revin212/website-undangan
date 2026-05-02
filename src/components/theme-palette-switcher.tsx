@@ -112,26 +112,29 @@ export function ThemePaletteSwitcherMobileFab() {
   if (!switcherEnabled) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-40 md:hidden">
-      <div className="pointer-events-auto mx-auto flex max-w-[1120px] justify-end px-4 pt-4">
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger
-            render={
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                className="rounded-full border-border/80 bg-background/80 shadow-sm backdrop-blur"
-                aria-label="Pilih palet warna"
-              >
-                <PaletteIcon className="size-4" />
-              </Button>
-            }
-          />
-          <DialogContent className="max-w-sm gap-3">
-            <PalettePickerDialogBody onSelect={() => setOpen(false)} />
-          </DialogContent>
-        </Dialog>
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[52] md:hidden">
+      <div className="pointer-events-none mx-auto flex max-w-[1120px] justify-end px-4 pt-4">
+        {/* Hanya area tombol yang menerima klik; full-width flex tidak boleh pointer-events-auto (memblokir header/burger di bawah). */}
+        <div className="pointer-events-auto">
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full border-border/80 bg-background/80 shadow-sm backdrop-blur"
+                  aria-label="Pilih palet warna"
+                >
+                  <PaletteIcon className="size-4" />
+                </Button>
+              }
+            />
+            <DialogContent className="max-w-sm gap-3">
+              <PalettePickerDialogBody onSelect={() => setOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
     </div>
   );
