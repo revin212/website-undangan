@@ -10,7 +10,7 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="flex-1 pb-24 md:pb-0">
+    <main className="flex-1 pt-14 pb-8 md:pt-0 md:pb-0">
       <TopNav invitation={invitation} sections={sections} />
       <MobileNav invitation={invitation} sections={sections} />
       <div id="content" />

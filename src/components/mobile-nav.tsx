@@ -1,20 +1,25 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  MapPinIcon,
-  GiftIcon,
-  CalendarClockIcon,
-  MessageCircleHeartIcon,
-} from "lucide-react";
+import { MenuIcon, XIcon } from "lucide-react";
 
-import type { InvitationConfig, SectionId, SectionsConfig } from "@/lib/schemas";
+import type { InvitationConfig, SectionsConfig, SectionId } from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-type NavItem = {
-  id: SectionId;
-  label: string;
-  icon: React.ReactNode;
+const sectionLabel: Record<SectionId, string> = {
+  hero: "Beranda",
+  countdown: "Countdown",
+  opening: "Sambutan",
+  schedule: "Jadwal",
+  location: "Lokasi",
+  dressCode: "Dress Code",
+  ourStory: "Cerita",
+  gallery: "Galeri",
+  rsvp: "RSVP",
+  guestbook: "Ucapan",
+  digitalEnvelope: "Amplop",
+  faq: "FAQ",
 };
 
 export function MobileNav({
@@ -24,58 +29,23 @@ export function MobileNav({
   invitation: InvitationConfig;
   sections: SectionsConfig;
 }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const enabled = useMemo(
     () => sections.order.filter((id) => sections.enabled[id]),
     [sections],
   );
 
-  const items: NavItem[] = useMemo(() => {
-    const labels = (invitation.navigation?.labels ?? {}) as Record<
-      string,
-      string | undefined
-    >;
+  const maxItems = invitation.navigation?.maxItems ?? 6;
 
-    const candidates: Array<NavItem | null> = [
-      enabled.includes("schedule")
-        ? {
-            id: "schedule",
-            label: labels.schedule ?? "Jadwal",
-            icon: <CalendarClockIcon className="h-4 w-4" />,
-          }
-        : null,
-      enabled.includes("location")
-        ? {
-            id: "location",
-            label: labels.location ?? "Lokasi",
-            icon: <MapPinIcon className="h-4 w-4" />,
-          }
-        : null,
-      enabled.includes("guestbook")
-        ? {
-            id: "guestbook",
-            label: labels.guestbook ?? "Ucapan",
-            icon: <MessageCircleHeartIcon className="h-4 w-4" />,
-          }
-        : null,
-      enabled.includes("digitalEnvelope")
-        ? {
-            id: "digitalEnvelope",
-            label: labels.digitalEnvelope ?? "Amplop",
-            icon: <GiftIcon className="h-4 w-4" />,
-          }
-        : null,
-    ];
-
-    const compact = candidates.filter(Boolean) as NavItem[];
-    if (enabled.includes("rsvp")) {
-      compact.push({
-        id: "rsvp",
-        label: labels.rsvp ?? "RSVP",
-        icon: <span className="font-sans text-[11px] font-semibold">RSVP</span>,
-      });
-    }
-    return compact.slice(0, 5);
-  }, [enabled, invitation.navigation?.labels]);
+  const navItems = useMemo(() => {
+    const labels =
+      invitation.navigation?.labels ?? ({} as Partial<Record<SectionId, string>>);
+    return enabled
+      .filter((id) => id !== "hero")
+      .slice(0, maxItems)
+      .map((id) => ({ id, label: labels[id] ?? sectionLabel[id] }));
+  }, [enabled, invitation.navigation?.labels, maxItems]);
 
   const [active, setActive] = useState<SectionId | null>(null);
 
@@ -104,35 +74,132 @@ export function MobileNav({
     return () => io.disconnect();
   }, [enabled]);
 
-  if (!items.length) return null;
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sidebarOpen]);
+
+  const names = invitation.couple.cover.names;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-2 px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-3">
-        <div className="absolute inset-x-0 bottom-0 top-0 -z-10 border-t bg-background/70 backdrop-blur" />
-        {items.map((it) => {
-          const isActive = active === it.id;
-          const isRsvp = it.id === "rsvp";
-          return (
-            <Button
-              key={it.id}
-              asChild
-              variant={isRsvp ? "default" : "ghost"}
-              className={[
-                "h-11 flex-1 rounded-full px-3",
-                isActive && !isRsvp ? "bg-foreground/5 text-foreground" : "",
-                !isRsvp ? "border border-transparent" : "",
-              ].join(" ")}
-            >
-              <a href={`#${it.id}`} className="flex items-center justify-center gap-2">
-                {it.icon}
-                <span className="text-xs font-medium">{it.label}</span>
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-2 border-b border-border/60 bg-background/85 px-3 pr-14 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 md:hidden">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="shrink-0 rounded-full"
+          aria-expanded={sidebarOpen}
+          aria-controls="mobile-nav-sidebar"
+          aria-label={sidebarOpen ? "Tutup menu" : "Buka menu"}
+          onClick={() => setSidebarOpen((o) => !o)}
+        >
+          {sidebarOpen ? (
+            <XIcon className="size-5" />
+          ) : (
+            <MenuIcon className="size-5" />
+          )}
+        </Button>
+
+        <a
+          href="#hero"
+          className="min-w-0 flex-1 truncate text-center font-[family-name:var(--font-heading)] text-base italic tracking-tight"
+          onClick={() => setSidebarOpen(false)}
+        >
+          {names}
+        </a>
+      </header>
+
+      <div
+        className={cn(
+          "fixed inset-0 z-[55] bg-black/45 backdrop-blur-[2px] transition-opacity duration-300 md:hidden",
+          sidebarOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0",
+        )}
+        aria-hidden={!sidebarOpen}
+        onClick={() => setSidebarOpen(false)}
+      />
+
+      <aside
+        id="mobile-nav-sidebar"
+        className={cn(
+          "fixed inset-y-0 left-0 z-[60] flex w-[min(88vw,300px)] flex-col border-r border-border/60 bg-background shadow-2xl transition-transform duration-300 ease-out md:hidden",
+          sidebarOpen ? "translate-x-0" : "-translate-x-full",
+        )}
+        aria-hidden={!sidebarOpen}
+      >
+        <div className="flex items-start justify-between gap-3 border-b border-border/60 px-4 py-4">
+          <div className="min-w-0">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+              Menu
+            </p>
+            <p className="mt-1 font-[family-name:var(--font-heading)] text-lg italic leading-tight">
+              {names}
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="shrink-0 rounded-full"
+            aria-label="Tutup menu"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <XIcon className="size-4" />
+          </Button>
+        </div>
+
+        <nav
+          className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-3 py-4"
+          aria-label="Navigasi halaman"
+        >
+          {navItems.map((it) => {
+            const isActive = active === it.id;
+            return (
+              <a
+                key={it.id}
+                href={`#${it.id}`}
+                className={cn(
+                  "rounded-xl px-3 py-3 font-[family-name:var(--font-heading)] text-base italic transition-colors",
+                  isActive
+                    ? "bg-foreground/8 text-foreground"
+                    : "text-muted-foreground active:bg-muted",
+                )}
+                onClick={() => setSidebarOpen(false)}
+              >
+                {it.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {enabled.includes("rsvp") ? (
+          <div className="border-t border-border/60 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <Button asChild className="w-full rounded-full">
+              <a
+                href="#rsvp"
+                onClick={() => setSidebarOpen(false)}
+              >
+                RSVP
               </a>
             </Button>
-          );
-        })}
-      </div>
-    </div>
+          </div>
+        ) : null}
+      </aside>
+    </>
   );
 }
-
