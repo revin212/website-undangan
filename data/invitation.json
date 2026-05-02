@@ -104,8 +104,7 @@
     { "src": "/images/gallery-1.svg", "alt": "Foto 1" },
     { "src": "/images/gallery-2.svg", "alt": "Foto 2" },
     { "src": "/images/gallery-3.svg", "alt": "Foto 3" },
-    { "src": "/images/gallery-4.svg", "alt": "Foto 4" },
-    { "src": "/images/gallery-5.svg", "alt": "Foto 5" }
+    { "src": "/images/gallery-4.svg", "alt": "Foto 4" }
   ],
   "rsvp": {
     "title": "RSVP",
