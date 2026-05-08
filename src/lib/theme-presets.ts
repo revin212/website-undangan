@@ -12,6 +12,8 @@ export const THEME_PRESET_IDS = [
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
+export const DEFAULT_THEME_PRESET: ThemePresetId = "deepSapphire";
+
 export const themePresetSchema = z.enum(THEME_PRESET_IDS);
 
 export const THEME_PRESETS: ReadonlyArray<{
@@ -68,7 +70,7 @@ export const THEME_CLASS_NAMES = THEME_PRESETS.map((p) => p.className);
 
 export function presetIdToClassName(preset: ThemePresetId): string {
   const found = THEME_PRESETS.find((p) => p.id === preset);
-  return found?.className ?? "theme-modernSage";
+  return found?.className ?? "theme-deepSapphire";
 }
 
 export function isThemePresetId(value: string): value is ThemePresetId {

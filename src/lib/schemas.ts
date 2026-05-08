@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { themePresetSchema } from "@/lib/theme-presets";
+import { DEFAULT_THEME_PRESET, themePresetSchema } from "@/lib/theme-presets";
 
 export { themePresetSchema };
 export type { ThemePresetId } from "@/lib/theme-presets";
@@ -158,7 +158,7 @@ export const invitationSchema = z.object({
   }),
   navigation: navigationSchema.optional(),
   theme: z.object({
-    preset: themePresetSchema.default("modernSage"),
+    preset: themePresetSchema.default(DEFAULT_THEME_PRESET),
     /** Set `enabled: false` to lock one palette for a client build and hide the navbar picker. */
     paletteSwitcher: z
       .object({

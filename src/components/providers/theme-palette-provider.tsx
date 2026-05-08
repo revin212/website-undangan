@@ -36,6 +36,14 @@ function applyHtmlTheme(preset: ThemePresetId) {
   root.classList.add(presetIdToClassName(preset));
 }
 
+function getPresetFromQueryString(): ThemePresetId | null {
+  const params = new URLSearchParams(window.location.search);
+  // Support typo param `pallete` (requested) and canonical `palette`.
+  const raw = params.get("pallete") ?? params.get("palette");
+  if (!raw || !isThemePresetId(raw)) return null;
+  return raw;
+}
+
 export function ThemePaletteProvider({
   children,
   defaultPreset,
@@ -50,17 +58,25 @@ export function ThemePaletteProvider({
   const [preset, setPresetState] = React.useState<ThemePresetId>(defaultPreset);
 
   React.useLayoutEffect(() => {
+    const fromQuery = getPresetFromQueryString();
+
     if (!switcherEnabled) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync preset when palette switcher is off
-      setPresetState(defaultPreset);
-      applyHtmlTheme(defaultPreset);
+      const lockedPreset = fromQuery ?? defaultPreset;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync preset on mount when palette switcher is off
+      setPresetState(lockedPreset);
+      applyHtmlTheme(lockedPreset);
       return;
     }
+
     const key = storageKeyForPalette(slug);
-    let next: ThemePresetId = defaultPreset;
+    let next: ThemePresetId = fromQuery ?? defaultPreset;
     try {
-      const raw = localStorage.getItem(key);
-      if (raw && isThemePresetId(raw)) next = raw;
+      if (!fromQuery) {
+        const raw = localStorage.getItem(key);
+        if (raw && isThemePresetId(raw)) next = raw;
+      } else {
+        localStorage.setItem(key, fromQuery);
+      }
     } catch {
       /* ignore */
     }
