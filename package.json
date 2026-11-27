@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "build:cpanel": "next build --webpack && node scripts/prepare-cpanel.mjs",
     "start": "next start",
     "lint": "eslint",
     "analyze": "cross-env ANALYZE=true next build"
